@@ -2,5 +2,6 @@ deg Q = 2;  Delta1(q) = c1^2 - c0 c2 has degree 43 in q
 Delta1(16 + s): all 44 nonzero coefficients negative => Delta1(q) < 0 for every real q >= 16
 q = 13: Q = 3926617677784167435394169 + 884440528272116792929901 t + 169766099806830120023339 t^2;  Delta1 = 115628479460290542385157089392205313514955359510
 q = 16: Q = 363869917448596651101896704 + 66882621610302491136573440 t + 12502157405545909062696960 t^2;  Delta1 = -75873909618449421454030956263262446523125061386240
+check: Delta1 > 0 at every prime power q < 16, so q = 16 is the smallest failure in this family
 check: c0(q) = -mu(M_q) = |mu(M_q)| identically in q
 first-index inequality fails for M_q, q a prime power >= 16 (smallest: q = 16)

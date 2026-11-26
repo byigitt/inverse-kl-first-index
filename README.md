@@ -1,8 +1,17 @@
 # The first-index inequality fails for inverse Kazhdan–Lusztig polynomials of matroids
 
+> **Prior work.** This failure, for the same matroids $M_q$ and every prime power $q\ge17$, was first
+> documented on 2026-11-24 in
+> [1337isnot1337/solved-conjectures, issue #299](https://github.com/1337isnot1337/solved-conjectures/issues/299)
+> ([note](https://github.com/1337isnot1337/solved-conjectures/blob/4ac56dc7dc5881cae37a0bc4cc92000496383051/research/gao-xie-first-index/COUNTEREXAMPLE.md)).
+> This repository is an independent recomputation, found without knowledge of that note, which
+> extends the range to $q=16$ (the smallest prime power where it fails in this family) and adds the
+> checks below. Credit for the result belongs to that note.
+
 For a matroid $M$ write its (ordinary, unnormalized) inverse Kazhdan–Lusztig polynomial
 $Q_M(t)=c_0+c_1t+c_2t^2+\cdots$ (Gao–Xie, [arXiv:2007.15349](https://arxiv.org/abs/2007.15349)).
-Gao and Xie conjectured that its coefficients are log-concave. Badalov
+Gao and Xie conjectured that its coefficients form a log-concave sequence with no internal zeros
+(Conjecture 4.2). Badalov
 ([arXiv:2609.13417](https://arxiv.org/abs/2609.13417)) disproved this at every prescribed set of
 indices $\ge 2$, while all his examples satisfy $c_1^2>2c_0c_2$ at the first index, and wrote
 (Section 8) that whether $\Delta_1(M)=c_1^2-c_0c_2\ge 0$ for every matroid with $\deg Q_M\ge 2$
@@ -11,11 +20,12 @@ indices $\ge 2$, while all his examples satisfy $c_1^2>2c_0c_2$ at the first ind
 ## Result
 
 **The first-index inequality fails.** There are simple rank-5 matroids $M_q$, one for every prime
-power $q$, with $\deg Q_{M_q}=2$ and
+power $q$ (built from $\mathrm{PG}(7,q)$; $q$ parametrizes the construction, $M_q$ is not
+$\mathbb F_q$-representable), with $\deg Q_{M_q}=2$ and
 
 $$c_1^2<c_0c_2\qquad\text{for every prime power } q\ge 16,$$
 
-while $c_1^2>c_0c_2$ at $q=13$. Together with Badalov's theorem, no internal index of $Q_M$ is
+while $c_1^2>c_0c_2$ at every prime power $q\le13$. Together with Badalov's theorem, no internal index of $Q_M$ is
 protected from log-concavity failure.
 
 At $q=16$:
@@ -100,9 +110,11 @@ python3 first_index.py   # the certificate
 ## Scope and credit
 
 - The existence of $M_q$ and the description of its flats are taken from the source construction
-  (internally reviewed and Lean-checked there). This repository adds the observation that the same
-  matroids answer Badalov's first-index question, and the certificate.
-- Unrefereed. Priority is not asserted; corrections are welcome by issue.
+  (internally reviewed and Lean-checked there).
+- The observation that $M_q$ answers Badalov's first-index question is due to
+  [1337isnot1337/solved-conjectures issue #299](https://github.com/1337isnot1337/solved-conjectures/issues/299)
+  (2026-11-24, $q\ge17$). This repository adds the threshold $q=16$, the finite check below it, and
+  the independent certificate. Unrefereed; corrections are welcome by issue.
 - Question: E. Badalov. Construction: 1337isnot1337/solved-conjectures (GPT-6.2 Astra), after
   G. Bérczi, B. Coron, C. Eur, S. Li. Method of evaluating KL-type polynomials from flag vectors
   in the spirit of guoriyue/z123.

@@ -1,15 +1,20 @@
 """Certificate: the first-index inequality c1^2 >= c0 c2 fails for ordinary inverse Kazhdan–Lusztig
 polynomials of matroids (open per Badalov, arXiv:2609.13417, Section 8).
 
-Matroid: M_q, the simple rank-5 hyperplane-coalescence matroid over F_q (PG(7, q) truncated to rank 5,
-m = q^4 free points, b = q^16 coalesced Gabidulin graph blocks), constructed for every prime power q
-in 1337isnot1337/solved-conjectures, results/caiolo-ferroni-hoster/PROOF.md.
+Prior work: the same failure, for the same matroids and every prime power q >= 17, was first documented
+in 1337isnot1337/solved-conjectures (issue #299, research/gao-xie-first-index, 2026-11-24). This script
+is an independent recomputation that extends the range to q = 16.
+
+Matroid: M_q, the simple rank-5 hyperplane-coalescence matroid built from PG(7, q) (truncated to rank 5,
+m = q^4 free points, b = q^16 coalesced Gabidulin graph blocks; q parametrizes the construction, M_q is
+not F_q-representable), constructed for every prime power q in 1337isnot1337/solved-conjectures,
+results/caiolo-ferroni-hoster/PROOF.md.
 
 This script is self-contained apart from klz.Q (the universal linear forms of Q in the flag f-vector,
 checked against two independent definitions in test_klz.py). The flag vector is recomputed here
 symbolically in q, independently of families.py. It prints Delta1(q) = c1^2 - c0 c2 as a polynomial,
-proves Delta1(q) < 0 for all real q >= 16 (all coefficients of Delta1(16 + s) negative), and
-evaluates the exact integers at q = 16, the smallest prime power where it fails.
+proves Delta1(q) < 0 for all real q >= 16 (all coefficients of Delta1(16 + s) negative), checks
+Delta1 > 0 at every prime power below 16, and evaluates the exact integers at q = 16.
 """
 from itertools import combinations
 
@@ -80,7 +85,9 @@ def main():
         vals = [int(x.subs(q, qq)) for x in (c0, c1, c2)]
         d = vals[1] ** 2 - vals[0] * vals[2]
         print(f"q = {qq}: Q = {vals[0]} + {vals[1]} t + {vals[2]} t^2;  Delta1 = {d}")
-    assert int(delta.as_expr().subs(q, 13)) > 0 and int(delta.as_expr().subs(q, 16)) < 0
+    small = [2, 3, 4, 5, 7, 8, 9, 11, 13]  # every prime power below 16
+    assert all(int(delta.as_expr().subs(q, qq)) > 0 for qq in small)
+    print("check: Delta1 > 0 at every prime power q < 16, so q = 16 is the smallest failure in this family")
     # sanity checks: positive coefficients (BHMPW nonnegativity), and c0 = |mu(M)|, the constant
     # term of Q being the absolute Moebius invariant (independent of the Q recursion)
     assert all(int(x.subs(q, 16)) > 0 for x in (c0, c1, c2))
