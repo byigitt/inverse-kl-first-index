@@ -15,7 +15,7 @@ from itertools import combinations
 
 import sympy as sp
 
-from klz import Q, evaluate
+from klz import Q, evaluate, mu
 
 q = sp.Symbol("q", positive=True)
 m, b = q**4, q**16
@@ -81,8 +81,12 @@ def main():
         d = vals[1] ** 2 - vals[0] * vals[2]
         print(f"q = {qq}: Q = {vals[0]} + {vals[1]} t + {vals[2]} t^2;  Delta1 = {d}")
     assert int(delta.as_expr().subs(q, 13)) > 0 and int(delta.as_expr().subs(q, 16)) < 0
-    # positivity of the coefficients (BHMPW nonnegativity) as a sanity check
+    # sanity checks: positive coefficients (BHMPW nonnegativity), and c0 = |mu(M)|, the constant
+    # term of Q being the absolute Moebius invariant (independent of the Q recursion)
     assert all(int(x.subs(q, 16)) > 0 for x in (c0, c1, c2))
+    m = sp.expand(evaluate(mu(5), alpha)[0])
+    assert sp.expand(c0 + m) == 0, "c0 != |mu(M)|"
+    print("check: c0(q) = -mu(M_q) = |mu(M_q)| identically in q")
     print("first-index inequality fails for M_q, q a prime power >= 16 (smallest: q = 16)")
 
 

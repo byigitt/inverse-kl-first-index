@@ -86,9 +86,21 @@ def test_q_two_definitions():
         assert q_alt(r) == Q(r), r
 
 
+def test_q_uniform_gao_xie():
+    """Q of uniform matroids against Gao–Xie's closed formula (arXiv:2007.15349, Thm 3.3):
+    for U_{m,d} (rank d on m + d elements), c_j = m(d-2j) / ((m+j)(m+d-j)) * C(m+d, d) C(d, j)."""
+    from fractions import Fraction
+    for d in range(1, 9):
+        for m in range(1, 8):
+            want = [int(Fraction(m * (d - 2 * j), (m + j) * (m + d - j)) * comb(m + d, d) * comb(d, j))
+                    for j in range((d - 1) // 2 + 1)]
+            assert evaluate(Q(d), uniform_alpha(d, m + d)) == want, (d, m)
+
+
 if __name__ == "__main__":
     test_uniform()
     test_published_z123()
     test_bcel_thresholds()
     test_q_two_definitions()
+    test_q_uniform_gao_xie()
     print("all checks passed")

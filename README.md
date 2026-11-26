@@ -66,7 +66,9 @@ $S\subseteq\{1,2,3,4\}$, as polynomials in $q$.
    $q\ge16$.
 
 [`first_index.py`](first_index.py) does steps 2–3 exactly, with the flag vector recomputed
-symbolically from the table above. Its output is in
+symbolically from the table above. It also checks that $c_0(q)=|\mu(M_q)|$ identically in $q$
+(the constant term of $Q_M$ is the absolute Möbius invariant; $\mu$ is computed directly from
+the flag vector, independently of the $Q$ recursion), and that $c_0,c_1,c_2>0$. Its output is in
 [`certificate_output.txt`](certificate_output.txt).
 
 ## Checks
@@ -75,6 +77,8 @@ symbolically from the table above. Its output is in
 
 - $Q$ from inverting $P$ equals $Q$ from Gao–Xie's independent defining recursion
   (Theorem 1.2 (iii′)) as universal linear forms, for every rank $\le9$;
+- $Q$ of the uniform matroids $U_{m,d}$ ($d\le8$, $m\le7$, 56 cases) matches Gao–Xie's closed formula
+  ([arXiv:2007.15349](https://arxiv.org/abs/2007.15349), Thm 3.3);
 - inverse $Z$-polynomials of the uniform matroids $U_{k,n}$, $k\le7$, $k\le n\le k+5$, match Gao–Ruan–Xie
   ([arXiv:2507.01332](https://arxiv.org/abs/2507.01332), Thm 1.1); Boolean lattices give
   $P=Q=1$ and $Z=(1+t)^k$;
