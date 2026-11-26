@@ -75,12 +75,12 @@ symbolically from the table above. Its output is in
 
 - $Q$ from inverting $P$ equals $Q$ from Gao–Xie's independent defining recursion
   (Theorem 1.2 (iii′)) as universal linear forms, for every rank $\le9$;
-- inverse $Z$-polynomials of all uniform matroids $U_{k,n}$, $k\le7$, match Gao–Ruan–Xie
+- inverse $Z$-polynomials of the uniform matroids $U_{k,n}$, $k\le7$, $k\le n\le k+5$, match Gao–Ruan–Xie
   ([arXiv:2507.01332](https://arxiv.org/abs/2507.01332), Thm 1.1); Boolean lattices give
   $P=Q=1$ and $Z=(1+t)^k$;
 - the $Z$-polynomial coefficients of [guoriyue/z123](https://github.com/guoriyue/z123) and the four
   multichain thresholds of Bérczi–Coron–Eur–Li (§4.4) are reproduced.
-- inverse $Z$-polynomials of the uniform matroids $U_{k,n}$, $k\le7$, $k\le n\le k+5$, match Gao–Ruan–Xie
+
 In addition (scripts not included): the 16 flag numbers agree with those printed by the
 source repository's own verifier at $q=17$, and the same engine reproduces that repository's
 dual Chow $\gamma$-values for $M_{17}$ and Caiolo–Ferroni–Hoster's examples.
